@@ -76,7 +76,6 @@ void calculateError() {
     error = (weightedSum * 100) / activeCount;
     lastError = error; 
   } else {
-
     error = (lastError > 0) ? 300 : (lastError < 0 ? -300 : 0);
   }
 }
@@ -84,11 +83,8 @@ void calculateError() {
 
 void computePID() {
   integral += error;
- 
   integral = constrain(integral, -3000, 3000);
-
   derivative = error - lastError;
-
   PIDvalue = (Kp * error) + (Ki * integral) + (Kd * derivative);
 }
 
